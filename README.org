@@ -7,6 +7,12 @@ and never sends your password unencrypted.
 almighty-smtp carries messages; it doesn't build them. To build one, use
 almighty-email, or write the message text yourself.
 
+almighty-smtp and almighty-email are made to work together in [[https://github.com/killianarts/shiso][Shiso]], a
+web framework for Common Lisp. In a Shiso application, send email with
+=shiso:send-mail=. It builds and sends each message for you, and in
+production it queues them first. You can also use almighty-smtp on its own,
+in any Lisp program.
+
 #+begin_src lisp
 (almighty-smtp:with-connection (connection "smtp.example.com"
                                  :credentials '("user@example.com" "app-password"))
